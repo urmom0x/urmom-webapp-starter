@@ -1,12 +1,17 @@
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 export function HomePage() {
   const [visitCount, setVisitCount] = useLocalStorage('visitCount', 0);
 
   const incrementVisit = () => {
     setVisitCount(visitCount + 1);
+  };
+
+  const decrementVisit = () => {
+    setVisitCount(Math.max(0, visitCount - 1));
   };
 
   return (
@@ -24,7 +29,10 @@ export function HomePage() {
         <Col md={4}>
           <Card>
             <Card.Body>
-              <Card.Title>⚡ Fast Development</Card.Title>
+              <Card.Title>
+                <FontAwesomeIcon icon="bolt" className="text-warning me-2" />
+                Fast Development
+              </Card.Title>
               <Card.Text>
                 Powered by Vite for lightning-fast hot module replacement and build times.
               </Card.Text>
@@ -34,7 +42,10 @@ export function HomePage() {
         <Col md={4}>
           <Card>
             <Card.Body>
-              <Card.Title>🎨 Beautiful UI</Card.Title>
+              <Card.Title>
+                <FontAwesomeIcon icon="palette" className="text-info me-2" />
+                Beautiful UI
+              </Card.Title>
               <Card.Text>
                 Bootstrap 5 and React-Bootstrap components for a polished interface.
               </Card.Text>
@@ -44,7 +55,10 @@ export function HomePage() {
         <Col md={4}>
           <Card>
             <Card.Body>
-              <Card.Title>🔧 TypeScript</Card.Title>
+              <Card.Title>
+                <FontAwesomeIcon icon="code" className="text-primary me-2" />
+                TypeScript
+              </Card.Title>
               <Card.Text>
                 Full TypeScript support for type-safe development and better tooling.
               </Card.Text>
@@ -61,9 +75,16 @@ export function HomePage() {
               <Card.Text>
                 You've visited this page <strong>{visitCount}</strong> time(s).
               </Card.Text>
-              <Button variant="primary" onClick={incrementVisit}>
-                Increment Visit Count
-              </Button>
+              <div className="d-flex gap-2">
+                <Button variant="success" onClick={incrementVisit}>
+                  <FontAwesomeIcon icon="plus" className="me-1" />
+                  Increment
+                </Button>
+                <Button variant="danger" onClick={decrementVisit} disabled={visitCount === 0}>
+                  <FontAwesomeIcon icon="minus" className="me-1" />
+                  Decrement
+                </Button>
+              </div>
             </Card.Body>
           </Card>
         </Col>

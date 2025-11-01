@@ -2,6 +2,7 @@ import { Container, Row, Col, Card, Alert, Button } from 'react-bootstrap';
 import { useFetch } from '../hooks/useFetch';
 import type { User } from '../types/api';
 import { Loading } from '../components/Loading';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 export function UsersPage() {
   const { data: users, loading, error, refetch } = useFetch<User[]>(
@@ -25,6 +26,7 @@ export function UsersPage() {
           <Alert.Heading>Error loading users</Alert.Heading>
           <p>{error.message}</p>
           <Button variant="outline-danger" onClick={refetch}>
+            <FontAwesomeIcon icon="redo" className="me-1" />
             Try Again
           </Button>
         </Alert>
@@ -41,6 +43,7 @@ export function UsersPage() {
             This page demonstrates the custom useFetch hook for API data fetching.
           </p>
           <Button variant="primary" onClick={refetch} className="mb-3">
+            <FontAwesomeIcon icon="sync-alt" className="me-1" />
             Refresh Data
           </Button>
         </Col>
@@ -56,8 +59,11 @@ export function UsersPage() {
                   @{user.username}
                 </Card.Subtitle>
                 <Card.Text>
+                  <FontAwesomeIcon icon="envelope" className="me-2 text-muted" />
                   <strong>Email:</strong> {user.email}<br />
+                  <FontAwesomeIcon icon="phone" className="me-2 text-muted" />
                   <strong>Phone:</strong> {user.phone}<br />
+                  <FontAwesomeIcon icon="globe" className="me-2 text-muted" />
                   <strong>Website:</strong> {user.website}
                 </Card.Text>
               </Card.Body>

@@ -11,6 +11,7 @@ A modern React starter template built with Vite, TypeScript, Bootstrap, and Bun.
 - **Bootstrap 5** - Powerful CSS framework
 - **React Bootstrap 2.10** - Bootstrap components as React components
 - **React Router 7** - Declarative routing for React
+- **Font Awesome 7.1** - Scalable vector icons for React
 
 ## ✨ Features
 
@@ -38,8 +39,17 @@ src/
 ## 🛠️ Getting Started
 
 ### Prerequisites
+- Install unzip package
+   ```bash
+   sudo apt install unzip
+   ```
 
 - [Bun](https://bun.sh/) 1.1.38 or later
+
+   ```bash
+   curl -fsSL https://bun.sh/install | bash
+   ```
+
 
 ### Installation
 
@@ -86,7 +96,27 @@ A custom hook for persisting state to localStorage:
 const [value, setValue] = useLocalStorage('key', initialValue);
 ```
 
-## 🌐 Routes
+## � Font Awesome Icons
+
+The starter includes Font Awesome 7.1 with all solid icons available. Use the `FontAwesomeIcon` component to display icons:
+
+```typescript
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
+// In your component
+<FontAwesomeIcon icon="user" />
+<FontAwesomeIcon icon="envelope" />
+<FontAwesomeIcon icon="star" spin />
+<FontAwesomeIcon icon="heart" size="2x" color="red" />
+```
+
+All solid icons are pre-loaded and available by their string names. For more icon sets (regular, brands, etc.), install the corresponding packages:
+
+```bash
+bun add @fortawesome/free-regular-svg-icons @fortawesome/free-brands-svg-icons
+```
+
+## �🌐 Routes
 
 - `/` - Home page
 - `/users` - Users list (demonstrates API fetching)
